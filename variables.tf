@@ -48,6 +48,11 @@ Optional:
     - folder
     - script
     - script_lines
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
     - transformation (block):
         - dataset (optional, block):
             - name (required)
@@ -120,6 +125,12 @@ EOT
         name       = string
         parameters = optional(map(string))
       }))
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
     }))
     transformation = optional(list(object({
       dataset = optional(object({
